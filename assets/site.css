@@ -1,0 +1,189 @@
+/* 页间 · 宣纸与墨 */
+:root {
+  color-scheme: light;
+  --paper:#faf7ee; --ink:#263a35; --muted:#59665f; --seal:#ad4226;
+  --line:#dcdacf; --tint:#f2efe5; --panel:#fffcf4;
+  --scene:url(mountains.png);
+  --song:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+}
+:lang(zh-Hant) { --song:"Songti TC","Noto Serif CJK TC","PMingLiU",serif }
+:lang(en) { --song:"Iowan Old Style","Palatino Linotype",Georgia,serif }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:#1d2726; --ink:#e0dfce; --muted:#b0bcb5; --seal:#ff9776;
+  --line:#3d4b47; --tint:#24312f; --panel:#263634;
+  --scene:url(mountains-night.png);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme:dark;
+    --paper:#1d2726; --ink:#e0dfce; --muted:#b0bcb5; --seal:#ff9776;
+    --line:#3d4b47; --tint:#24312f; --panel:#263634;
+    --scene:url(mountains-night.png);
+  }
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  margin:0; color:var(--ink); background:var(--paper);
+  font:1rem/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  min-height:100vh; display:flex; flex-direction:column; overflow-wrap:anywhere;
+}
+:lang(zh-Hant) body { font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif }
+main { flex:1 }
+a { text-decoration:none; color:inherit }
+a:hover, summary:hover, button:hover { color:var(--seal) }
+:focus-visible { outline:2px solid var(--seal); outline-offset:4px }
+button, input { color:inherit; background:none; font:inherit; border:0; padding:0; min-width:0 }
+button, summary { cursor:pointer }
+summary { list-style:none }
+summary::-webkit-details-marker { display:none }
+h1,h2,p { margin:0 }
+h1,h2 { font-family:var(--song); line-height:1.35 }
+h1 { font-size:clamp(2.3rem,4.4vw,3.7rem) }
+h2 { font-size:1.5rem }
+svg { width:1.25em; height:1.25em; stroke:currentColor; stroke-width:1.6; fill:none;
+  stroke-linejoin:round; stroke-linecap:round; flex:none }
+.wrap { width:min(82%,1120px); margin:auto }
+header { position:relative; z-index:2; border-bottom:1px solid var(--line) }
+header .wrap, .brand, header nav, .options, .languages summary, button, footer .wrap,
+footer a, .contact, .tag, .devices, .devices span, aside strong, .search { display:flex; align-items:center }
+header .wrap { min-height:82px; gap:clamp(20px,3vw,52px) }
+.brand { font:700 1.63rem/1.2 var(--song); gap:12px; margin-right:auto; letter-spacing:.08em }
+.brand img { border-radius:24%; box-shadow:0 0 0 1px #86775924,0 2px 6px #473f2612 }
+header nav { gap:clamp(22px,3vw,46px) }
+header nav a { position:relative; padding:10px 0; font-size:.97rem }
+[aria-current] { color:var(--seal); font-weight:600 }
+header [aria-current]::after { position:absolute; content:""; width:18px; height:2px; bottom:2px;
+  left:50%; margin-left:-9px; background:currentColor }
+.options { gap:18px; font-size:.91rem }
+.options::before { content:""; background:var(--line); width:1px; height:20px; margin-right:10px }
+.languages { position:relative }
+.languages summary { gap:8px; min-height:44px }
+.i-down { width:14px }
+[open] .i-down { transform:rotate(180deg) }
+.languages div { position:absolute; top:100%; right:0; width:146px; padding:7px; background:var(--panel);
+  border:1px solid var(--line); box-shadow:0 10px 28px #16261a16; border-radius:12px }
+.languages a { display:block; padding:9px 14px; border-radius:7px }
+.languages a:hover { background:var(--tint) }
+button { width:42px; height:42px; justify-content:center; margin-right:-10px; font-size:1.06rem }
+.i-sun,[data-theme="dark"] .i-moon { display:none }
+[data-theme="dark"] .i-sun { display:block }
+
+/* The app's two landscape paintings share the same composition. */
+.hero, .mast { position:relative; isolation:isolate; overflow:hidden }
+.hero::before,.mast::before { position:absolute; content:""; z-index:-1;
+  inset:0 0 0 auto; width:71%; background:var(--scene) center 76% / cover no-repeat;
+  mask-image:linear-gradient(to right,transparent 5%,#000 40%),linear-gradient(transparent,#000 12%,#000 83%,transparent);
+  mask-composite:intersect }
+.hero .wrap { padding:clamp(48px,4.6vw,80px) 0 clamp(44px,4.5vw,76px) }
+.tag { font-size:.95rem; color:var(--seal); letter-spacing:.19em; gap:9px; font-weight:550 }
+.i-bookmark { width:1.05em; height:1.12em }
+.hero h1 { font-size:clamp(3.4rem,5vw,5.1rem); line-height:1.28; letter-spacing:.06em;
+  margin:20px 0 22px; font-weight:700 }
+:lang(en) .hero h1 { letter-spacing:-.035em; line-height:1.1 }
+.hero p { line-height:1.95; letter-spacing:.025em; color:var(--muted); font-size:1.07rem }
+:lang(en) .hero p { width:42%; max-width:408px; line-height:1.75; letter-spacing:0 }
+.devices { margin-top:28px; gap:22px; color:var(--muted); font-size:.9rem }
+.devices span { gap:6px }
+.devices svg { font-size:1.05rem }
+.portals { display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,6vw,100px); padding:24px 0 54px }
+.portal { display:flex; gap:21px; align-items:center; padding:32px 0 26px; border-top:1px solid var(--line) }
+.portal>svg:first-child { color:var(--seal); width:36px; height:36px; stroke-width:1.4 }
+.portal h2 { font-size:1.65rem; letter-spacing:.04em }
+.portal p { text-wrap:balance; font-size:.93rem; color:var(--muted); margin-top:7px }
+.portal .i-arrow { margin-left:auto; width:26px; height:26px; transition:transform .2s }
+.portal:hover .i-arrow { transform:translateX(4px) }
+footer .wrap { justify-content:space-between; border-top:1px solid var(--line); color:var(--muted);
+  padding:24px 0 30px; font-size:.86rem; gap:12px }
+footer a,.contact { gap:9px; width:fit-content }
+footer .i-arrow { transform:rotate(-90deg) }
+
+/* Inner pages */
+.mast::before { width:58%; background-position:center 63%; opacity:.65 }
+.mast .wrap { padding:50px 0 }
+.mast p, .mast .contact { margin-top:12px }
+.mast p { color:var(--muted); font-size:.92rem }
+.mast .contact, article .contact { color:var(--seal); flex-wrap:wrap; gap:5px 10px }
+.mast .contact:hover,article .contact:hover { text-decoration:underline }
+.layout { display:grid; grid-template-columns:24% minmax(0,1fr); gap:6%; padding:36px 0 88px }
+aside nav { position:sticky; top:28px; max-height:calc(100vh - 56px); overflow:auto }
+aside strong { font-family:var(--song); font-size:1.23rem; gap:9px; margin:0 0 14px }
+aside svg { color:var(--seal) }
+aside a { display:block; width:fit-content; padding:7px 4px 7px 28px; color:var(--muted); font-size:.95rem }
+article { max-width:740px }
+article section { scroll-margin-top:26px; margin:0 0 42px }
+article p { line-height:1.98; margin-top:15px; font-size:1.04rem }
+article p a { text-decoration:underline; color:var(--seal) }
+article h2 { letter-spacing:.02em; margin-bottom:14px }
+section:target h2 { color:var(--seal) }
+article details { border-bottom:1px solid var(--line) }
+article summary { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:15px 0; font-weight:500 }
+article summary::after { content:"+"; font:1.4rem/1 system-ui; color:var(--muted) }
+article details[open] summary { color:var(--seal) }
+article details[open] summary::after { content:"−"; color:var(--seal) }
+article details p { margin:0 0 24px; color:var(--muted); font-size:1rem }
+.search { gap:12px; border:1px solid var(--line); border-radius:10px; padding:11px 18px;
+  background:var(--tint); color:var(--muted); margin:0 0 34px }
+.search:focus-within { border-color:var(--seal) }
+input { width:100%; outline:none !important; color:var(--ink) }
+input::placeholder { color:var(--muted) }
+#empty { margin-bottom:36px }
+
+@media (max-width:1000px) {
+  .wrap { width:89% }
+  .hero::before { width:61%; background-position:35% 73% }
+  .hero p { font-size:.97rem }
+  .portal { gap:14px }
+  .portal p { font-size:.86rem }
+}
+@media (max-width:760px) {
+  .wrap { width:88% }
+  header .wrap { flex-wrap:wrap; gap:0; padding-top:10px }
+  .brand { font-size:1.36rem; gap:9px }
+  .brand img { width:34px; height:34px }
+  header nav { order:1; width:100%; gap:30px }
+  header nav a { font-size:.91rem; padding:9px 0 12px }
+  header [aria-current]::after { bottom:5px }
+  .options { font-size:.86rem; gap:9px }
+  .options::before { display:none }
+  .hero .wrap { padding:34px 0 clamp(194px,51vw,280px) }
+  .hero::before { width:100%; height:clamp(260px,69vw,370px); inset:auto 0 0;
+    background-position:center 76%; mask-image:linear-gradient(transparent 13%,#000 47%,#000 88%,transparent) }
+  .tag { font-size:.82rem }
+  .hero h1 { font-size:clamp(2.55rem,10.6vw,3.5rem); margin:12px 0 14px }
+  .hero p { font-size:.93rem; letter-spacing:0; line-height:1.8 }
+  :lang(en) .hero p { width:100% }
+  .devices { margin-top:16px; font-size:.82rem; gap:16px }
+  .devices svg { font-size:.9rem }
+  .portals { grid-template-columns:1fr; gap:0; padding:8px 0 24px }
+  .portal { padding:23px 0; gap:16px }
+  .portal h2 { font-size:1.3rem }
+  .portal p { font-size:.84rem; margin-top:5px }
+  .portal>svg:first-child { width:28px; height:28px }
+  .portal .i-arrow { width:21px }
+  footer .wrap { flex-wrap:wrap; font-size:.8rem; padding:20px 0 }
+  footer .contact span { display:none }
+  .mast .wrap { padding:34px 0 24px }
+  .mast::before { opacity:.25; width:66% }
+  .mast .contact { font-size:.91rem }
+  .layout { display:block; padding:16px 0 42px }
+  aside nav { position:static; max-height:none; display:flex; flex-wrap:wrap; gap:3px 18px; padding:0 0 20px }
+  aside strong { display:none }
+  aside a { padding:5px 0; font-size:.9rem; color:var(--seal) }
+  article h2 { font-size:1.35rem }
+  article p { font-size:1rem }
+  article section { margin-bottom:30px }
+  .search { margin-bottom:24px }
+}
+@media (max-width:374px) {
+  .hero p br { display:none }
+  .hero .wrap { padding-bottom:210px }
+  .portal { gap:10px }
+  .options { gap:3px }
+  .brand { gap:6px }
+  header nav { gap:22px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal .i-arrow { transition:none }
+}
